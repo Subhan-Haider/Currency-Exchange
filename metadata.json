@@ -1,6 +1,5 @@
 {
   "name": "Currency Exchange Rates",
   "description": "Live currency exchange rates and interactive converter for USD, CAD, EUR, GBP and 160+ world currencies.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "requestFramePermissions": []
 }
