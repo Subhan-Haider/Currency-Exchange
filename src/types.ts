@@ -61,3 +61,12 @@ export interface AlertNotification {
   read: boolean;
   note?: string;
 }
+export interface ConversionRecord {
+  id: string;
+  base: string;
+  target: string;
+  amount: number;
+  rate: number;
+  isFallback: boolean;
+  timestamp: string;
+}

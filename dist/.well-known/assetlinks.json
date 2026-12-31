@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tech.subhan.currencyexchange",
+      "sha256_cert_fingerprints": [
+        "14:6D:E9:44:5F:B1:1F:CD:45:98:26:95:F4:D3:24:99:99:99:99:99:99:99:99:99:99:99:99:99:99:99:99:99"
+      ]
+    }
+  }
+]

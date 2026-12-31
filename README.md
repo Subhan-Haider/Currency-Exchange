@@ -1,160 +1,209 @@
-# Currency Exchange Rates
+<p align="center">
+  <img src="public/flag-globe.png" width="104" alt="Currency Exchange globe logo built from country flags" />
+</p>
 
-A real-time foreign exchange converter, market rates monitor, and historical trend tracker for USD to CAD and 160+ world currencies. Built with React, TypeScript, Tailwind CSS, and full Progressive Web App (PWA) support with native Android package configuration.
+<h1 align="center">Currency Exchange</h1>
 
-- **Website URL**: [https://exchange.subhan.tech](https://exchange.subhan.tech)
-- **Sitemap**: [https://exchange.subhan.tech/sitemap.xml](https://exchange.subhan.tech/sitemap.xml)
-- **Android Package ID**: `tech.subhan.currencyexchange`
+<p align="center">
+  Convert currencies, compare exchange rates, and plan international spending.
+</p>
 
----
+<p align="center">
+  <a href="https://exchange.subhan.tech"><strong>Visit website</strong></a> ·
+  <a href="#screenshots"><strong>Screenshots</strong></a> ·
+  <a href="#features"><strong>Features</strong></a> ·
+  <a href="#getting-started"><strong>Getting started</strong></a> ·
+  <a href="#data-and-offline-support"><strong>Data sources</strong></a> ·
+  <a href="public/llms.txt"><strong>AI-readable guide</strong></a>
+</p>
 
-## 🚀 Features
+<p align="center">
+  React 18 · TypeScript · Vite · Tailwind CSS · Progressive Web App
+</p>
 
-- **Interactive Currency Converter**:
-  - Instant conversion between 160+ global fiat currencies.
-  - One-tap quick denomination chips ($10, $50, $100, $500, $1,000, $5,000).
-  - Quick currency swap, live inverse rate calculation, and customizable transfer fee simulator.
-- **Featured Forex Pairs**:
-  - Key currency corridors (USD/CAD, EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CHF) with visual spread bars and real-time percentage badges.
-- **Historical Trends & Rate Charts**:
-  - Multi-timeframe performance view (1D, 5D, 1M, 1Y, 5Y).
-  - High, Low, Average, and Period Change analytics with interactive sparkline curves.
-- **Exchange Rates Market Table**:
-  - Searchable by currency code, country, or currency name.
-  - Regional filters (*All*, *Favorites*, *Major*, *Americas*, *Europe*, *Asia*).
-  - Custom amount multiplier to calculate multi-currency costs at once.
-- **CSV Data Export**:
-  - One-click RFC 4180-compliant export to download the complete exchange rates table (unit rate, inverse rate, and total value).
-- **Target Rate Alerts & Audio Notifications**:
-  - Set custom target exchange rate thresholds with direction triggers (*rises above* or *drops below*).
-  - In-browser audio chime and interactive toast banners when market conditions are met.
-- **Installable PWA & Offline Support**:
-  - Fully offline-capable with background Service Worker (`sw.js`) and cached baseline rates.
-  - Installable directly to Android, iOS, Mac, and Windows with a standalone app experience.
-- **Dark Mode & Responsive UI**:
-  - System-aware light and dark mode with manual toggle and mobile-first responsive layout.
+![Currency converter with an interactive historical rate chart and multi-currency comparison](docs/screenshots/01-converter.jpg)
 
----
+Currency Exchange is a responsive foreign currency converter with **55 selectable currencies**, historical exchange rate charts, multi-currency comparisons, and a collection of practical tools for international spending. Currency selection includes recognizable country flags, searchable currency names, and saved favorites.
 
-## 📱 Android Application Configuration
+## Features
 
-The project is configured for direct installation as a Progressive Web App (PWA) and for packaging into a native Android APK or Google Play Store App Bundle (AAB):
+| Feature | What you can do |
+| --- | --- |
+| **Currency converter** | Enter an amount, select any supported currency pair, swap directions, and copy the result. |
+| **Rate history** | Explore daily reference rates over 7, 30, or 90 days, with period highs, lows and percentage changes. |
+| **Multi-currency comparison** | Convert the same amount into several currencies at once, add and remove currencies, and save your comparison list. |
+| **Fee calculator** | Estimate the converted amount after percentage-based and fixed exchange fees. |
+| **Travel mode** | Convert prices abroad back into your home currency and use quick price presets. |
+| **Rate alerts** | Create target-rate alerts above or below a threshold, pause or resume them, and enable browser notifications. |
+| **Favorites** | Save frequently used currencies and quickly access them in searchable flag pickers. |
+| **Conversion history** | Review and reuse up to 50 recent calculations saved on the current device. |
+| **Historical converter** | Check the most recent published reference rate on or before a selected date. |
+| **Responsive design** | Use the site on narrow or wide screens, with a light or dark theme. |
 
-| Property | Value |
-| :--- | :--- |
-| **Android Package Name (Application ID)** | `tech.subhan.currencyexchange` |
-| **Web App ID** | `tech.subhan.currencyexchange` |
-| **App Name** | `Currency Exchange Rates` |
-| **Short Name** | `Currency` |
-| **Theme Color** | `#059669` (Emerald) |
-| **Background Color** | `#0f172a` (Slate 900) |
-| **Display Mode** | `standalone` |
+## Screenshots
 
-### Key Android & PWA Files:
+The following screenshots were captured from the current development build. Prices and historical rates shown are example values from that capture.
 
-- `public/manifest.json`: Web App Manifest with `package_name` and `related_applications` set to `tech.subhan.currencyexchange`.
-- `public/sw.js`: Service worker caching static assets and API requests for offline conversions.
-- `public/.well-known/assetlinks.json`: Digital Asset Links verification file for Android TWA (Trusted Web Activity).
-- `twa-manifest.json`: Configuration file for building Android APK/AAB with [Google Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap).
+### Main converter
 
-### Generating an Android APK with Bubblewrap:
+[View the full dashboard screenshot](docs/screenshots/01-converter.jpg).
 
-```bash
-# 1. Install Bubblewrap CLI
-npm install -g @bubblewrap/cli
+### Exchange tools
 
-# 2. Build Android project using twa-manifest.json
-bubblewrap init --manifest=https://your-domain.com/manifest.json
-bubblewrap build
-```
+Each tool has a dedicated page, with shared navigation and independent controls.
 
----
+| Fee calculator | Travel mode |
+| --- | --- |
+| [![Fee calculator](docs/screenshots/02-fee-calculator.jpg)](docs/screenshots/02-fee-calculator.jpg) | [![Travel mode](docs/screenshots/03-travel-mode.jpg)](docs/screenshots/03-travel-mode.jpg) |
+| Calculate fees and the final amount received. | Compare local prices with your home currency. |
 
-## 🛠 Tech Stack
+| Rate alerts | Favorites |
+| --- | --- |
+| [![Rate alerts](docs/screenshots/04-rate-alerts.jpg)](docs/screenshots/04-rate-alerts.jpg) | [![Favorites](docs/screenshots/05-favorites.jpg)](docs/screenshots/05-favorites.jpg) |
+| Monitor exchange rate targets. | Manage a personal currency shortlist. |
 
-- **Framework**: [React 18](https://react.dev/) + [Vite](https://vitejs.dev/)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Data Source**: Exchange Rate API with offline baseline fallback
+| Conversion history | Historical converter |
+| --- | --- |
+| [![Conversion history](docs/screenshots/06-conversion-history.jpg)](docs/screenshots/06-conversion-history.jpg) | [![Historical converter](docs/screenshots/07-historical-rates.jpg)](docs/screenshots/07-historical-rates.jpg) |
+| Revisit previous conversions. | Look up rates for a selected date. |
 
----
+### Additional views
 
-## 💻 Getting Started
+| Searchable currency picker | Dark mode |
+| --- | --- |
+| [![Flag-based currency picker](docs/screenshots/08-currency-picker.jpg)](docs/screenshots/08-currency-picker.jpg) | [![Dark mode converter](docs/screenshots/09-dark-mode.jpg)](docs/screenshots/09-dark-mode.jpg) |
+
+<details>
+<summary><strong>View the compact responsive layout</strong></summary>
+
+<p align="center">
+  <img src="docs/screenshots/10-compact-layout.jpg" width="350" alt="Responsive currency converter, charts, and comparisons in a narrow viewport" />
+</p>
+</details>
+
+[Browse all screenshot files](docs/screenshots/)
+
+## Pages and navigation
+
+Exchange tools are individually addressable using hash-based routes. The following routes work when the app runs locally or is hosted on a static website.
+
+| Page | Route |
+| --- | --- |
+| Converter and comparison | `#/` |
+| Fee calculator | `#/tools/fee` |
+| Travel mode | `#/tools/travel` |
+| Rate alerts | `#/tools/alerts` |
+| Favorite currencies | `#/tools/favorites` |
+| Conversion history | `#/tools/history` |
+| Historical converter | `#/tools/historical` |
+
+## Getting started
 
 ### Prerequisites
 
-- Node.js (version 18 or later recommended)
-- npm or bun
+- Node.js 18 or later
+- npm
 
-### Installation
+### Run locally
 
-1. Clone or download the repository:
-   ```bash
-   git clone <repo-url>
-   cd currency-exchange-app
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start the local development server:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:3000` in your browser.
-
-4. Build for production:
-   ```bash
-   npm run build
-   ```
-   The production-ready assets will be generated in the `dist/` directory.
-
----
-
-## 📂 Project Structure
-
+```bash
+git clone https://github.com/Subhan-Haider/Currency-Exchange.git
+cd Currency-Exchange
+npm ci
+npm run dev
 ```
-currency-exchange-app/
+
+Open [http://localhost:3000](http://localhost:3000). Vite prints the actual port if the configured port is occupied.
+
+### Build and preview
+
+```bash
+npm run build
+npm run preview
+```
+
+The production build is generated in `dist/`. Deploy that directory to a static web host.
+
+## Technology stack
+
+| Layer | Technology |
+| --- | --- |
+| UI | [React 18](https://react.dev/) |
+| Language | [TypeScript](https://www.typescriptlang.org/) |
+| Build | [Vite](https://vitejs.dev/) |
+| Styling | [Tailwind CSS](https://tailwindcss.com/) |
+| Icons | [Lucide React](https://lucide.dev/) |
+| Storage | Browser Local Storage |
+| Installable web app | Web App Manifest and Service Worker |
+
+## Data and offline support
+
+- **Current exchange rates:** [Open ExchangeRate-API](https://www.exchangerate-api.com/docs/free). Rates are cached locally for up to 15 minutes to reduce repeated requests and can be refreshed manually.
+- **Historical reference rates:** [Frankfurter](https://frankfurter.dev/). The history chart and historical converter use dated reference rates.
+- **Offline conversion:** the production service worker caches the app shell and previously accessed assets. The converter can use built-in estimated baseline rates when the current rate provider is unavailable.
+- **Rate alerts:** thresholds are checked when current rates are loaded or refreshed, including periodic checks while the site remains open. Browser notifications require permission.
+- **Saved preferences:** comparison lists, favorite currencies, conversion history, and rate alerts are stored on the current device.
+
+## Progressive Web App and Android
+
+The repository includes configuration for an installable PWA and an Android Trusted Web Activity (TWA).
+
+| Setting | Value |
+| --- | --- |
+| Website | [exchange.subhan.tech](https://exchange.subhan.tech) |
+| Sitemap | [sitemap.xml](https://exchange.subhan.tech/sitemap.xml) |
+| Android application ID | `tech.subhan.currencyexchange` |
+| Application name | Currency Exchange Rates |
+| Short name | Currency |
+| Display mode | Standalone |
+| Theme color | `#11664f` |
+
+Key files:
+
+- [Web App Manifest](public/manifest.json)
+- [Service worker](public/sw.js)
+- [Android Digital Asset Links](public/.well-known/assetlinks.json)
+- [Bubblewrap TWA configuration](twa-manifest.json)
+
+The TWA configuration can be used with [Google Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap) to prepare an Android APK or app bundle when the hosting and signing configuration is set up.
+
+## Project structure
+
+```text
+Currency-Exchange/
+├── docs/
+│   └── screenshots/              # All page screenshots
 ├── public/
-│   ├── .well-known/
-│   │   └── assetlinks.json    # Android Digital Asset Links
-│   ├── icon-192.svg           # 192x192 PWA app icon
-│   ├── icon-512.svg           # 512x512 maskable app icon
-│   ├── manifest.json          # Web App Manifest (PWA)
-│   └── sw.js                  # Service Worker for offline support
+│   ├── flags/                    # Currency flag images
+│   ├── flag-globe.png             # Globe logo
+│   ├── manifest.json              # PWA manifest
+│   ├── sw.js                      # Production service worker
+│   └── .well-known/assetlinks.json
 ├── src/
 │   ├── components/
-│   │   ├── AlertsModal.tsx        # Price alerts manager modal
-│   │   ├── AlertToast.tsx         # Notification toast banner
-│   │   ├── CurrencyConverter.tsx  # Interactive converter & calculator
-│   │   ├── CurrencyPickerModal.tsx# Currency search & selection modal
-│   │   ├── FeaturedPairs.tsx      # Popular forex corridor widgets
-│   │   ├── Header.tsx             # Navigation, theme toggle, install button
-│   │   ├── InstallAppModal.tsx    # Installation guide & 1-click install
-│   │   ├── RatesTable.tsx         # Filterable market table & CSV export
-│   │   └── TrendPreview.tsx       # Historical performance & sparklines
-│   ├── data/
-│   │   └── currencies.ts          # Currencies metadata (flags, symbols, names)
-│   ├── services/
-│   │   ├── alertService.ts        # LocalStorage alerts & audio chime service
-│   │   └── exchangeRateService.ts # Live API fetching & baseline cache
-│   ├── types/
-│   │   └── index.ts               # TypeScript data models
-│   ├── App.tsx                    # Main app container & layout
-│   ├── index.css                  # Tailwind styles & theme variables
-│   └── main.tsx                   # App root & service worker registration
-├── index.html                     # HTML shell & PWA headers
-├── package.json                   # Dependencies and scripts
-├── twa-manifest.json              # Android Bubblewrap TWA configuration
-├── tsconfig.json                  # TypeScript compiler options
-└── vite.config.ts                 # Vite bundler configuration
+│   │   ├── CurrencyConverter.tsx  # Main converter
+│   │   ├── CurrencyComparison.tsx # Multi-currency comparison
+│   │   ├── CurrencyPickerModal.tsx
+│   │   ├── ExchangeTools.tsx      # All six tools
+│   │   ├── TrendPreview.tsx       # Historical rate chart
+│   │   ├── AlertToast.tsx
+│   │   └── Header.tsx
+│   ├── data/currencies.ts         # Currency metadata and offline rates
+│   ├── services/                 # Rates, alerts and saved preferences
+│   ├── App.tsx                    # App state and navigation
+│   ├── index.css                  # Shared design and theming
+│   └── types.ts
+├── twa-manifest.json
+├── package.json
+└── vite.config.ts
 ```
 
----
+## Credits
 
-## 📄 License
+- Country flag artwork from [Flag Icons](https://flagicons.lipis.dev/) under its [MIT license](public/flag-icons-LICENSE.txt).
+- Current exchange rates from [ExchangeRate-API](https://www.exchangerate-api.com/).
+- Historical reference rates from [Frankfurter](https://frankfurter.dev/).
 
-This project is open source and available under the [MIT License](LICENSE).
+<p align="center">
+  <strong>Currency Exchange</strong> · <a href="https://exchange.subhan.tech">exchange.subhan.tech</a>
+</p>

@@ -1,0 +1,46 @@
+# Currency Exchange
+
+> Currency Exchange is a responsive currency conversion website for comparing current exchange rates, converting amounts between 55 supported currencies, viewing historical rates, and using practical foreign exchange tools.
+
+Base URL: https://exchange.subhan.tech/
+
+The website is a React and TypeScript application with light and dark themes, searchable currency pickers with country flags, a multi-currency comparison list, and standalone exchange tool pages.
+
+The default conversion pair is USD to CAD. A rate expresses the number of target currency units per one base currency unit. The converted amount is the source amount multiplied by the exchange rate. Cross-currency rates are calculated from the rates relative to USD.
+
+Current reference rates are retrieved through Open ExchangeRate-API and cached for up to 15 minutes. Historical rate charts and past-date conversions use Frankfurter. Rates may change, so use the current provider response and its reference date when answering questions about a particular exchange rate. When the current feed is unavailable, the converter can use clearly labeled offline estimates.
+
+Alerts are checked while the application is open, and browser notifications require permission. Comparison selections, favorite currencies, alerts, and recent conversion history are saved on the current device.
+
+## Main pages
+
+- [Currency converter](https://exchange.subhan.tech/): Convert any supported pair, swap currencies, copy results, compare multiple currencies, and view historical charts for 7, 30, or 90 days.
+- [Fee calculator](https://exchange.subhan.tech/#/tools/fee): Estimate the amount received after deducting percentage and fixed fees from the source amount.
+- [Travel mode](https://exchange.subhan.tech/#/tools/travel): Convert a price in a destination currency back into a selected home currency.
+- [Rate alerts](https://exchange.subhan.tech/#/tools/alerts): Create alerts for exchange rates at or above or below a target value, pause alerts, and inspect triggered targets.
+- [Favorites](https://exchange.subhan.tech/#/tools/favorites): Save frequently used currencies and select them quickly for conversions.
+- [Conversion history](https://exchange.subhan.tech/#/tools/history): Review up to 50 recent conversions saved locally and reuse their currency pair and amount.
+- [Historical converter](https://exchange.subhan.tech/#/tools/historical): Convert using the most recent published reference rate on or before a selected date, with the observation date displayed.
+
+## Currency coverage
+
+The selectable currency codes are USD, CAD, EUR, GBP, JPY, AUD, CHF, CNY, INR, MXN, BRL, NZD, SGD, HKD, KRW, SEK, NOK, DKK, PLN, TRY, ZAR, AED, SAR, THB, IDR, MYR, PHP, VND, ILS, CLP, COP, ARS, PEN, EGP, NGN, KES, TWD, CZK, HUF, RON, BGN, HRK, ISK, QAR, KWD, BHD, OMR, JOD, PKR, BDT, LKR, MAD, DZD, UAH, GHS.
+
+- [Currency metadata](https://github.com/Subhan-Haider/Currency-Exchange/blob/main/src/data/currencies.ts): Currency names, codes, symbols, regions, country flags, and estimated offline baseline rates.
+
+## Exchange rate data sources
+
+- [Open ExchangeRate-API documentation](https://www.exchangerate-api.com/docs/free): Source of current exchange rates used by the converter.
+- [Current USD-based rates](https://open.er-api.com/v6/latest/USD): JSON response containing the latest available reference rates and update time.
+- [Frankfurter documentation](https://frankfurter.dev/): Historical reference rate API used for rate charts and past-date conversions.
+
+## Project documentation
+
+- [GitHub repository](https://github.com/Subhan-Haider/Currency-Exchange): Application source code.
+- [README](https://github.com/Subhan-Haider/Currency-Exchange/blob/main/README.md): Features, screenshots, navigation, development instructions, and PWA configuration.
+- [Screenshots](https://github.com/Subhan-Haider/Currency-Exchange/tree/main/docs/screenshots): Examples of the website and its exchange tools.
+
+## Optional
+
+- [Web app manifest](https://exchange.subhan.tech/manifest.json): PWA name, icons, theme colors, and installation metadata.
+- [Robots.txt](https://exchange.subhan.tech/robots.txt): Website crawler guidance.

@@ -155,15 +155,15 @@ export const RatesTable: React.FC<RatesTableProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 space-y-5">
+    <div className="premium-panel space-y-5">
       {/* Header and Controls */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h3 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Exchange Rates Market Table
+          <h3 className="panel-title">
+            Market rates
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Compare live prices of 50+ currencies against 1 {baseCurrency} or custom amount
+            Compare currencies against {baseCurrency}.
           </p>
         </div>
 

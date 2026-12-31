@@ -12,14 +12,14 @@ export interface FetchRatesResult {
   isFallback?: boolean;
 }
 
-export async function getExchangeRates(baseCurrency: string = 'USD'): Promise<FetchRatesResult> {
+export async function getExchangeRates(baseCurrency: string = 'USD', forceRefresh = false): Promise<FetchRatesResult> {
   const base = baseCurrency.toUpperCase();
   const cacheKey = `${CACHE_PREFIX}${base}`;
 
   // Check local cache first
   try {
     const cached = localStorage.getItem(cacheKey);
-    if (cached) {
+    if (cached && !forceRefresh) {
       const parsed = JSON.parse(cached);
       const isFresh = Date.now() - parsed.timestamp < CACHE_TTL_MS;
       if (isFresh && parsed.rates && parsed.rates[base]) {
@@ -165,4 +165,56 @@ export function generateHistory(
   }
 
   return points;
+}
+
+/** Fetch dated reference rates for a single currency pair. */
+export async function getHistoricalRates(
+  base: string,
+  target: string,
+  days: number,
+  signal?: AbortSignal
+): Promise<HistoricalPoint[]> {
+  const end = new Date();
+  const start = new Date(end);
+  start.setUTCDate(start.getUTCDate() - (days - 1));
+
+  return fetchRateHistory(base, target, start.toISOString().slice(0, 10), end.toISOString().slice(0, 10), signal);
+}
+
+async function fetchRateHistory(base: string, target: string, from: string, to: string, signal?: AbortSignal): Promise<HistoricalPoint[]> {
+  const params = new URLSearchParams({
+    base,
+    quotes: target,
+    from,
+    to,
+  });
+  const response = await fetch(`https://api.frankfurter.dev/v2/rates?${params}`, { signal });
+  if (!response.ok) throw new Error('Historical rates unavailable');
+
+  const rows: { date: string; rate: number }[] = await response.json();
+  return rows
+    .filter((row) => Number.isFinite(row.rate) && row.rate > 0 && Number.isFinite(Date.parse(row.date)))
+    .map(({ date, rate }) => ({ date, rate }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** Get the most recent published reference rate on or before a selected date. */
+export async function getHistoricalRateForDate(
+  base: string,
+  target: string,
+  date: string,
+  signal?: AbortSignal
+): Promise<HistoricalPoint | null> {
+  const end = new Date(date + 'T00:00:00Z');
+  if (!Number.isFinite(end.getTime()) || end > new Date()) return null;
+  const start = new Date(end);
+  start.setUTCDate(start.getUTCDate() - 7);
+  const history = await fetchRateHistory(base, target, start.toISOString().slice(0, 10), date, signal);
+  return history.filter((point) => point.date <= date).pop() || null;
+}
+
+export function getPairRate(rates: Record<string, number>, base: string, target: string): number | null {
+  const baseRate = rates[base];
+  const targetRate = rates[target];
+  return baseRate > 0 && targetRate > 0 ? targetRate / baseRate : null;
 }

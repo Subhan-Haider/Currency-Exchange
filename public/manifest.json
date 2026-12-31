@@ -3,11 +3,11 @@
   "name": "Currency Exchange Rates",
   "short_name": "Currency",
   "package_name": "tech.subhan.currencyexchange",
-  "description": "Live currency exchange rates, USD to CAD conversions, trends, and rate alerts.",
+  "description": "Currency conversion with current exchange rates and historical charts.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#059669",
+  "background_color": "#f5f6f4",
+  "theme_color": "#11664f",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -20,7 +20,13 @@
       "src": "/icon-512.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ],
   "related_applications": [

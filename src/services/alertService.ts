@@ -3,40 +3,17 @@ import { RateAlert, AlertNotification } from '../types';
 const ALERTS_STORAGE_KEY = 'currency_rate_alerts_v1';
 const NOTIFICATIONS_STORAGE_KEY = 'currency_alert_notifications_v1';
 
-// Default starter alert (USD to CAD threshold per user request!)
-export const DEFAULT_ALERTS: RateAlert[] = [
-  {
-    id: 'alert-usd-cad-1',
-    base: 'USD',
-    target: 'CAD',
-    condition: 'above',
-    targetRate: 1.4000,
-    createdAt: new Date().toISOString(),
-    isActive: true,
-    note: 'USD to CAD target watch',
-  },
-  {
-    id: 'alert-cad-usd-1',
-    base: 'CAD',
-    target: 'USD',
-    condition: 'above',
-    targetRate: 0.7400,
-    createdAt: new Date().toISOString(),
-    isActive: true,
-    note: 'CAD rebound watch',
-  }
-];
-
 export function loadSavedAlerts(): RateAlert[] {
   try {
     const raw = localStorage.getItem(ALERTS_STORAGE_KEY);
     if (raw) {
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
     }
   } catch (e) {
     console.warn('Failed to load saved alerts', e);
   }
-  return DEFAULT_ALERTS;
+  return [];
 }
 
 export function saveAlerts(alerts: RateAlert[]): void {
@@ -51,7 +28,8 @@ export function loadSavedNotifications(): AlertNotification[] {
   try {
     const raw = localStorage.getItem(NOTIFICATIONS_STORAGE_KEY);
     if (raw) {
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
     }
   } catch (e) {
     console.warn('Failed to load notifications', e);

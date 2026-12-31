@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowLeftRight, Sparkles } from 'lucide-react';
+import { ArrowUpRight, ArrowLeftRight } from 'lucide-react';
 import { CURRENCY_MAP } from '../data/currencies';
 import { formatRate } from '../services/exchangeRateService';
 
@@ -63,22 +63,19 @@ export const FeaturedPairs: React.FC<FeaturedPairsProps> = ({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-            <span>Popular Currency Pairs</span>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
-              Live Prices
-            </span>
+          <h3 className="panel-title flex items-center gap-2">
+            <span>Popular pairs</span>
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Quick-click any card to view in converter & detailed trend
+            Frequently traded currency pairs
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
         {FEATURED_LIST.map((pair) => {
           const pairRate = getPairRate(pair.base, pair.target);
-          const baseMeta = CURRENCY_MAP[pair.base] || { flag: '🌐', symbol: '$', name: pair.base };
+
           const targetMeta = CURRENCY_MAP[pair.target] || { flag: '🌐', symbol: '$', name: pair.target };
           const isCurrentActive = activeBase === pair.base && activeTarget === pair.target;
 
@@ -86,31 +83,16 @@ export const FeaturedPairs: React.FC<FeaturedPairsProps> = ({
             <div
               key={`${pair.base}-${pair.target}`}
               onClick={() => onSelectPair(pair.base, pair.target)}
-              className={`p-4 rounded-2xl border transition-all cursor-pointer group relative overflow-hidden ${
+              className={`pair-card p-4 rounded-2xl border transition-all cursor-pointer group relative overflow-hidden ${
                 isCurrentActive
-                  ? 'bg-emerald-500/10 border-emerald-500 dark:border-emerald-400 ring-2 ring-emerald-500/20 shadow-md'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 dark:border-emerald-600'
                   : pair.isPrimary
-                  ? 'bg-white dark:bg-slate-900 border-emerald-200 dark:border-emerald-800/80 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-sm hover:shadow-md'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm hover:shadow-md'
+                  ? 'bg-white dark:bg-slate-900 border-emerald-200 dark:border-emerald-800/80 hover:border-emerald-400 dark:hover:border-emerald-600 hover:shadow-sm'
+                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm'
               }`}
             >
-              {/* Primary tag */}
-              {pair.tag && (
-                <div className="absolute top-2.5 right-2.5">
-                  <span className="text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <Sparkles className="w-2.5 h-2.5" />
-                    {pair.tag}
-                  </span>
-                </div>
-              )}
-
-              {/* Pair Flags & Codes */}
               <div className="flex items-center gap-2 mb-2">
-                <div className="flex items-center -space-x-1">
-                  <span className="text-xl select-none" role="img">{baseMeta.flag}</span>
-                  <span className="text-xl select-none" role="img">{targetMeta.flag}</span>
-                </div>
-                <div className="font-extrabold text-slate-900 dark:text-white text-sm">
+                <div className="font-semibold text-slate-900 dark:text-white text-sm">
                   {pair.base} / {pair.target}
                 </div>
               </div>
@@ -121,7 +103,7 @@ export const FeaturedPairs: React.FC<FeaturedPairsProps> = ({
                   <span className="text-xs text-slate-400 font-mono block">
                     1 {pair.base} =
                   </span>
-                  <span className="text-xl font-black text-slate-900 dark:text-white tracking-tight font-mono">
+                  <span className="text-2xl font-semibold text-slate-900 dark:text-white tracking-tight tabular-nums">
                     {formatRate(pairRate)}
                   </span>
                   <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 ml-1">
@@ -148,7 +130,7 @@ export const FeaturedPairs: React.FC<FeaturedPairsProps> = ({
                   {targetMeta.name}
                 </span>
                 <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
-                  Convert <ArrowRight className="w-3 h-3" />
+                  <ArrowUpRight className="w-4 h-4" />
                 </span>
               </div>
             </div>
