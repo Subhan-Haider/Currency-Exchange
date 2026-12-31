@@ -1,4 +1,9 @@
+# Currency Exchange - public pages and supporting assets
+# All public pages may be crawled.
+
 User-agent: *
 Allow: /
 
 Sitemap: https://exchange.subhan.tech/sitemap.xml
+
+# AI-readable site documentation: https://exchange.subhan.tech/llms.txt

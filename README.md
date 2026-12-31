@@ -85,17 +85,17 @@ Each tool has a dedicated page, with shared navigation and independent controls.
 
 ## Pages and navigation
 
-Exchange tools are individually addressable using hash-based routes. The following routes work when the app runs locally or is hosted on a static website.
+Each exchange tool has a dedicated canonical page URL. Older hash-based links redirect to the corresponding page. The following routes work when the app runs locally or is hosted on a static website.
 
 | Page | Route |
 | --- | --- |
-| Converter and comparison | `#/` |
-| Fee calculator | `#/tools/fee` |
-| Travel mode | `#/tools/travel` |
-| Rate alerts | `#/tools/alerts` |
-| Favorite currencies | `#/tools/favorites` |
-| Conversion history | `#/tools/history` |
-| Historical converter | `#/tools/historical` |
+| Converter and comparison | `/` |
+| Fee calculator | `/tools/fee-calculator/` |
+| Travel mode | `/tools/travel-mode/` |
+| Rate alerts | `/tools/rate-alerts/` |
+| Favorite currencies | `/tools/favorites/` |
+| Conversion history | `/tools/conversion-history/` |
+| Historical converter | `/tools/historical-converter/` |
 
 ## Getting started
 
@@ -122,7 +122,7 @@ npm run build
 npm run preview
 ```
 
-The production build is generated in `dist/`. Deploy that directory to a static web host.
+The production build is generated in `dist/`. It contains an HTML entry for every tool, with dedicated page metadata and canonical URLs, plus the sitemap, robots.txt, and llms.txt. Deploy that directory to a static web host.
 
 ## Technology stack
 

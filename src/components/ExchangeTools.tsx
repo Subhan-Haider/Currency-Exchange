@@ -5,6 +5,7 @@ import { CURRENCIES, CURRENCY_MAP } from '../data/currencies';
 import { formatRate, getHistoricalRateForDate, getPairRate } from '../services/exchangeRateService';
 import { ConversionRecord, HistoricalPoint, RateAlert } from '../types';
 import { CurrencyPickerModal } from './CurrencyPickerModal';
+import { SITE_PAGES, ToolId } from '../sitePages';
 
 interface Pair {
   base: string;
@@ -35,15 +36,6 @@ const TOOLS = [
   { id: 'history', label: 'History', icon: Clock3 },
   { id: 'historical', label: 'Past rates', icon: CalendarDays },
 ] as const;
-export type ToolId = typeof TOOLS[number]['id'];
-
-export function toolFromHash(hash: string): ToolId | null {
-  if (hash === '#/tools' || hash === '#/tools/') return 'fee';
-  const id = hash.replace(/^#\/tools\//, '');
-  return hash.startsWith('#/tools/') && TOOLS.some((tool) => tool.id === id)
-    ? id as ToolId : null;
-}
-
 function CurrencySelect({ label, value, onChange, exclude, excludedCodes = [], favorites = [], onToggleFavorite, disabled = false }: {
   label: string;
   value: string;
@@ -346,16 +338,16 @@ export function ExchangeTools(props: ToolsProps) {
     <main className="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-12">
       <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <a href="#/" className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-emerald-600 mb-3">
+          <a href={SITE_PAGES.home.path} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-emerald-600 mb-3">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to converter
           </a>
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">Exchange tools</h1>
+          <div className="text-3xl sm:text-4xl font-semibold tracking-tight">Exchange tools</div>
         </div>
       </div>
       <div className="tools-layout">
         <nav aria-label="Exchange tools" className="tools-navigation">
           {TOOLS.map(({ id, label, icon: Icon }) => (
-            <a key={id} href={`#/tools/${id}`} aria-current={selected === id ? 'page' : undefined}
+            <a key={id} href={SITE_PAGES[id].path} aria-current={selected === id ? 'page' : undefined}
               className={`tool-tab ${selected === id ? 'selected' : ''}`}>
               <Icon className="w-4 h-4 shrink-0" /> {label}
             </a>
@@ -364,7 +356,7 @@ export function ExchangeTools(props: ToolsProps) {
         <section className="premium-panel tools-page-content">
           <div className="flex items-center gap-3 mb-7 pb-5 border-b border-slate-200 dark:border-slate-700">
             <span className="tool-page-icon"><ActiveIcon className="w-5 h-5" /></span>
-            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight">{activeTool.label}</h2>
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{activeTool.label}</h1>
           </div>
           {props.isFallback && (selected === 'fee' || selected === 'travel') && <p className="text-xs text-amber-700 dark:text-amber-400 mb-3">Using estimated offline rates.</p>}
           {selected === 'fee' && <FeeCalculator {...props} />}

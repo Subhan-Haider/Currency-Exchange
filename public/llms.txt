@@ -15,12 +15,12 @@ Alerts are checked while the application is open, and browser notifications requ
 ## Main pages
 
 - [Currency converter](https://exchange.subhan.tech/): Convert any supported pair, swap currencies, copy results, compare multiple currencies, and view historical charts for 7, 30, or 90 days.
-- [Fee calculator](https://exchange.subhan.tech/#/tools/fee): Estimate the amount received after deducting percentage and fixed fees from the source amount.
-- [Travel mode](https://exchange.subhan.tech/#/tools/travel): Convert a price in a destination currency back into a selected home currency.
-- [Rate alerts](https://exchange.subhan.tech/#/tools/alerts): Create alerts for exchange rates at or above or below a target value, pause alerts, and inspect triggered targets.
-- [Favorites](https://exchange.subhan.tech/#/tools/favorites): Save frequently used currencies and select them quickly for conversions.
-- [Conversion history](https://exchange.subhan.tech/#/tools/history): Review up to 50 recent conversions saved locally and reuse their currency pair and amount.
-- [Historical converter](https://exchange.subhan.tech/#/tools/historical): Convert using the most recent published reference rate on or before a selected date, with the observation date displayed.
+- [Fee calculator](https://exchange.subhan.tech/tools/fee-calculator/): Estimate the amount received after deducting percentage and fixed fees from the source amount.
+- [Travel mode](https://exchange.subhan.tech/tools/travel-mode/): Convert a price in a destination currency back into a selected home currency.
+- [Rate alerts](https://exchange.subhan.tech/tools/rate-alerts/): Create alerts for exchange rates at or above or below a target value, pause alerts, and inspect triggered targets.
+- [Favorites](https://exchange.subhan.tech/tools/favorites/): Save frequently used currencies and select them quickly for conversions.
+- [Conversion history](https://exchange.subhan.tech/tools/conversion-history/): Review up to 50 recent conversions saved locally and reuse their currency pair and amount.
+- [Historical converter](https://exchange.subhan.tech/tools/historical-converter/): Convert using the most recent published reference rate on or before a selected date, with the observation date displayed.
 
 ## Currency coverage
 
@@ -43,4 +43,5 @@ The selectable currency codes are USD, CAD, EUR, GBP, JPY, AUD, CHF, CNY, INR, M
 ## Optional
 
 - [Web app manifest](https://exchange.subhan.tech/manifest.json): PWA name, icons, theme colors, and installation metadata.
+- [XML sitemap](https://exchange.subhan.tech/sitemap.xml): Canonical URLs for the converter and all exchange tools.
 - [Robots.txt](https://exchange.subhan.tech/robots.txt): Website crawler guidance.

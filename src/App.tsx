@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type MouseEvent } from 'react';
 import { Header } from './components/Header';
 import { CurrencyConverter } from './components/CurrencyConverter';
 import { CurrencyPickerModal } from './components/CurrencyPickerModal';
 import { getExchangeRates, FetchRatesResult, getPairRate } from './services/exchangeRateService';
 import { TrendPreview } from './components/TrendPreview';
 import { CurrencyComparison } from './components/CurrencyComparison';
-import { ExchangeTools, toolFromHash } from './components/ExchangeTools';
+import { ExchangeTools } from './components/ExchangeTools';
+import { pageFromLocation, PageId, SITE_PAGES } from './sitePages';
+import { updatePageMetadata } from './pageMetadata';
 import { AlertToast } from './components/AlertToast';
 import { useCurrencyPreferences } from './services/currencyPreferences';
 import { useRateAlerts } from './services/useRateAlerts';
@@ -17,7 +19,8 @@ export function App() {
   const [quote, setQuote] = useState<FetchRatesResult | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [picker, setPicker] = useState<'base' | 'target' | null>(null);
-  const [selectedTool, setSelectedTool] = useState(() => toolFromHash(window.location.hash));
+  const [pageId, setPageId] = useState(() => pageFromLocation(window.location.pathname, window.location.hash));
+  const selectedTool = pageId && pageId !== 'home' ? pageId : null;
   const [isDarkMode, setIsDarkMode] = useState(() =>
     window.matchMedia('(prefers-color-scheme: dark)').matches
   );
@@ -43,15 +46,49 @@ export function App() {
     document.documentElement.classList.toggle('dark', isDarkMode);
   }, [isDarkMode]);
 
+  const navigate = useCallback((id: PageId) => {
+    const path = SITE_PAGES[id].path;
+    if (window.location.pathname !== path || window.location.hash) {
+      window.history.pushState(null, '', path);
+    }
+    setPageId(id);
+    setPicker(null);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
   useEffect(() => {
     const handleNavigation = () => {
-      setSelectedTool(toolFromHash(window.location.hash));
+      const id = pageFromLocation(window.location.pathname, window.location.hash);
+      if (id && (window.location.pathname !== SITE_PAGES[id].path || window.location.hash.startsWith('#/') ||
+          ['#alerts', '#converter', '#market', '#export'].includes(window.location.hash))) {
+        window.history.replaceState(null, '', SITE_PAGES[id].path + window.location.search);
+      }
+      setPageId(id);
       setPicker(null);
       window.scrollTo({ top: 0, behavior: 'instant' });
     };
+    handleNavigation();
     window.addEventListener('hashchange', handleNavigation);
-    return () => window.removeEventListener('hashchange', handleNavigation);
+    window.addEventListener('popstate', handleNavigation);
+    return () => {
+      window.removeEventListener('hashchange', handleNavigation);
+      window.removeEventListener('popstate', handleNavigation);
+    };
   }, []);
+
+  useEffect(() => { updatePageMetadata(pageId); }, [pageId]);
+
+  const handleInternalLink = (event: MouseEvent<HTMLDivElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+    if (!anchor || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return;
+    const url = new URL(anchor.href);
+    if (url.origin !== window.location.origin || url.search || url.hash) return;
+    const id = pageFromLocation(url.pathname, '');
+    if (!id) return;
+    event.preventDefault();
+    navigate(id);
+  };
 
   const rate = quote ? getPairRate(quote.rates, baseCurrency, targetCurrency) : null;
   const amount = Number(amountStr);
@@ -92,15 +129,15 @@ export function App() {
     setBaseCurrency(base);
     setTargetCurrency(target);
     setAmountStr(String(value));
-    if (selectedTool) window.location.hash = '#/';
+    if (pageId !== 'home') navigate('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="app-shell min-h-screen flex flex-col transition-colors">
+    <div className="app-shell min-h-screen flex flex-col transition-colors" onClick={handleInternalLink}>
       <Header isDarkMode={isDarkMode} onToggleTheme={() => setIsDarkMode(!isDarkMode)} inTools={selectedTool !== null} />
 
-      {!selectedTool && <main className="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-14 space-y-5">
+      {pageId === 'home' && <main className="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-14 space-y-5">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
           <CurrencyConverter
             amountStr={amountStr}
@@ -126,7 +163,7 @@ export function App() {
         />
       </main>}
 
-      {!selectedTool && picker && (
+      {pageId === 'home' && picker && (
         <CurrencyPickerModal
           isOpen
           onClose={() => setPicker(null)}
@@ -156,6 +193,15 @@ export function App() {
           onToggleAlert={toggleAlert}
           onUseConversion={useConversion}
         />
+      )}
+      {pageId === null && (
+        <main className="flex-1 max-w-2xl w-full mx-auto px-5 py-14">
+          <section className="premium-panel">
+            <h1 className="text-2xl font-semibold">Page not found</h1>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-3 mb-5">This page is unavailable. Return to the currency converter.</p>
+            <a href={SITE_PAGES.home.path} className="primary-button">Back to converter</a>
+          </section>
+        </main>
       )}
       <AlertToast notification={notification} onDismiss={dismissNotification}
         onViewPair={(base, target) => useConversion(base, target, Number.isFinite(amount) ? amount : 1)} />
